@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FocusFlow — Pomodoro Timer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===================== LANDING PAGE ===================== -->
+<div id="landingPage" class="page active">
+
+  <nav class="landing-nav">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon"><i class="ti ti-clock"></i></div>
+      FocusFlow
+    </a>
+    <button class="nav-cta" onclick="goTo('dashPage')">Launch App</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="landing-hero">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <div class="hero-blob b3"></div>
+
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Pomodoro Technique — Proven focus method</span>
+    </div>
+
+    <h1 class="hero-title">
+      Work smarter,<br>
+      <span class="grad-blue">stay focused</span> &<br>
+      <span class="grad-pink">rest better</span>
+    </h1>
+
+    <p class="hero-sub">
+      A clean, distraction-free Pomodoro timer to help you study and work more effectively — one session at a time.
+    </p>
+
+    <div class="hero-btns">
+      <button class="btn-hero-primary" onclick="goTo('dashPage')">
+        <i class="ti ti-player-play"></i> Get started
+      </button>
+      <button class="btn-hero-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+        <i class="ti ti-info-circle"></i> Learn more
+      </button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section" id="features">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">Everything you need<br>to stay on track</h2>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon-wrap fc-blue"><i class="ti ti-clock"></i></div>
+        <h3>Focus sessions</h3>
+        <p>25-minute deep work intervals to keep you in the zone and away from distractions.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap fc-pink"><i class="ti ti-coffee"></i></div>
+        <h3>Smart breaks</h3>
+        <p>Short 5-min and long 15-min breaks to recharge your brain between sessions.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap fc-yellow"><i class="ti ti-checklist"></i></div>
+        <h3>Task tracker</h3>
+        <p>Add your tasks and tick them off as you power through each focus session.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap fc-green"><i class="ti ti-chart-bar"></i></div>
+        <h3>Session stats</h3>
+        <p>Track completed sessions, focus minutes, and breaks taken throughout your day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-section">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">Simple 4-step process</h2>
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-circle">1</div>
+        <p>Add your tasks for the session</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">2</div>
+        <p>Start the 25-min focus timer</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">3</div>
+        <p>Work until the timer rings</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">4</div>
+        <p>Take a break, then repeat!</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end #landingPage -->
+
+
+<!-- ===================== DASHBOARD PAGE ===================== -->
+<div id="dashPage" class="page dashboard">
+
+  <nav class="dash-nav">
+    <div class="dash-logo">
+      <div class="dash-logo-icon"><i class="ti ti-clock"></i></div>
+      FocusFlow
+    </div>
+    <div class="dash-tabs">
+      <button class="dtab focus-active" id="dtab-focus" onclick="setMode('focus')">Focus</button>
+      <button class="dtab" id="dtab-short" onclick="setMode('short')">Short break</button>
+      <button class="dtab" id="dtab-long" onclick="setMode('long')">Long break</button>
+    </div>
+    <button class="btn-back" onclick="goTo('landingPage')">
+      <i class="ti ti-arrow-left"></i> Home
+    </button>
+  </nav>
+
+  <div class="dash-body">
+
+    <!-- Timer Column -->
+    <div class="timer-col">
+      <div class="session-badge sb-focus" id="sessionBadge">
+        <div class="session-indicator si-focus" id="sessionDot"></div>
+        <span id="sessionLabel">Focus session</span>
+      </div>
+
+      <div class="ring-container">
+        <svg viewBox="0 0 220 220">
+          <circle class="ring-track" cx="110" cy="110" r="95" stroke="#f0f0f8"/>
+          <circle class="ring-fill" id="ringFill" cx="110" cy="110" r="95"
+            stroke="url(#ringGrad)"
+            stroke-dasharray="596.9"
+            stroke-dashoffset="0"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1976d2"/>
+              <stop offset="100%" stop-color="#e91e8c"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-time-text" id="timerDisplay">25:00</span>
+          <span class="ring-status" id="timerStatus">ready to start</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" onclick="resetTimer()" title="Reset">
+          <i class="ti ti-refresh"></i>
+        </button>
+        <button class="play-btn" id="playBtn" onclick="toggleTimer()">
+          <i class="ti ti-player-play" id="playIcon"></i>
+        </button>
+        <button class="ctrl-btn" onclick="skipSession()" title="Skip">
+          <i class="ti ti-player-skip-forward"></i>
+        </button>
+      </div>
+
+      <div class="mode-switcher">
+        <button class="mode-pill mp-focus" id="mp-focus" onclick="setMode('focus')">Focus</button>
+        <button class="mode-pill" id="mp-short" onclick="setMode('short')">Short break</button>
+        <button class="mode-pill" id="mp-long" onclick="setMode('long')">Long break</button>
+      </div>
+    </div>
+
+    <!-- Sidebar Column -->
+    <div class="side-col">
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="s-label">Sessions</div>
+          <div class="s-val c-blue" id="statSessions">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-label">Focus min</div>
+          <div class="s-val c-pink" id="statMinutes">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-label">Tasks done</div>
+          <div class="s-val" id="statTasks">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-label">Breaks</div>
+          <div class="s-val" id="statBreaks">0</div>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-block-title">Tasks</div>
+        <div class="task-list" id="taskList">
+          <span class="empty-msg">No tasks yet. Add one below!</span>
+        </div>
+        <div class="task-input-row">
+          <input type="text" id="taskInput" placeholder="Add a task..."
+            onkeydown="if(event.key==='Enter') addTask()"/>
+          <button class="task-add-btn" onclick="addTask()">
+            <i class="ti ti-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-block-title">Session history</div>
+        <div class="hist-list" id="histList">
+          <span class="empty-msg">No sessions completed yet.</span>
+        </div>
+      </div>
+
+    </div><!-- end .side-col -->
+  </div><!-- end .dash-body -->
+</div><!-- end #dashPage -->
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
